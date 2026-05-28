@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100,000 Whys — Your Companion Bonuses</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=EB+Garamond:ital@0;1&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0f2c;
+  --navy-2: #0d1438;
+  --navy-card: #111a44;
+  --panel: #0c1230;
+  --gold: #e8b84a;
+  --gold-bright: #f5d06f;
+  --gold-deep: #c2932e;
+  --text: #eef1f8;
+  --text-dim: #aab2cc;
+  --line-fill: #fdfcf7;
+  --accent-pink: #d4456e;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, #16205c 0%, transparent 55%),
+    linear-gradient(180deg, #0a0f2c 0%, #070b22 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.starfield {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 28% 8%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1.5px 1.5px at 42% 25%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 58% 6%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 72% 16%, rgba(255,255,255,.3), transparent),
+    radial-gradient(1.5px 1.5px at 88% 11%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 18% 40%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1px 1px at 64% 33%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,.3), transparent),
+    radial-gradient(1px 1px at 8% 70%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1.5px 1.5px at 50% 88%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 80% 75%, rgba(255,255,255,.35), transparent);
+}
+
+.wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 20px 100px; }
+
+/* ===== HERO ===== */
+.hero { text-align: center; padding: 70px 0 40px; }
+.hero-kicker {
+  display: inline-block; font-family: 'DM Sans'; font-weight: 700; font-size: 12px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  border: 1px solid var(--gold-deep); border-radius: 100px; padding: 7px 20px; margin-bottom: 26px;
+}
+.hero h1 {
+  font-family: 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(30px, 6vw, 52px); line-height: 1.08;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 0 var(--gold-deep), 0 4px 18px rgba(232,184,74,.25);
+  letter-spacing: 1px; margin-bottom: 16px;
+}
+.hero p { color: var(--text-dim); font-size: 16px; max-width: 560px; margin: 0 auto 8px; }
+
+/* ===== BONUS NAV ===== */
+.bonus-nav { display: flex; gap: 14px; justify-content: center; margin: 38px 0 10px; flex-wrap: wrap; }
+.bonus-tab {
+  flex: 1; min-width: 240px; max-width: 360px;
+  background: linear-gradient(160deg, rgba(232,184,74,.10), rgba(232,184,74,.02));
+  border: 1px solid var(--gold-deep); border-radius: var(--radius);
+  padding: 22px 24px; cursor: pointer; transition: all .25s ease; text-align: left;
+  font-family: 'DM Sans'; color: var(--text);
+}
+.bonus-tab:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 34px rgba(232,184,74,.16); }
+.bonus-tab.active { background: linear-gradient(160deg, rgba(232,184,74,.20), rgba(232,184,74,.05)); border-color: var(--gold-bright); }
+.bonus-tab-num { font-family: 'Cinzel'; font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+.bonus-tab-title { font-family: 'Cinzel'; font-size: 21px; font-weight: 700; color: var(--gold-bright); margin: 4px 0 6px; }
+.bonus-tab-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+/* ===== SECTION INTRO BAR ===== */
+.section-intro { text-align: center; margin: 50px 0 30px; }
+.section-intro h2 { font-family: 'Cinzel'; font-size: clamp(24px,4vw,34px); font-weight: 900; color: var(--gold-bright); text-shadow: 0 2px 0 var(--gold-deep); letter-spacing: .5px; }
+.section-intro p { color: var(--text-dim); font-size: 15px; max-width: 600px; margin: 12px auto 0; }
+
+/* ===== CONTROLS BAR ===== */
+.controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+.ctrl-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--gold-deep); color: var(--gold);
+  padding: 11px 22px; font-size: 14px; font-weight: 600; font-family: 'DM Sans';
+  border-radius: 100px; cursor: pointer; transition: all .25s;
+}
+.ctrl-btn:hover { background: rgba(232,184,74,.12); border-color: var(--gold); }
+.ctrl-btn.solid { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.ctrl-btn.solid:hover { background: var(--gold-bright); box-shadow: 0 6px 22px rgba(232,184,74,.3); }
+
+/* ===== CARD (shared) ===== */
+.card {
+  position: relative;
+  background: linear-gradient(170deg, var(--navy-card) 0%, var(--panel) 100%);
+  border: 1.5px solid var(--gold-deep);
+  border-radius: 18px; padding: 34px 34px 38px; margin-bottom: 26px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(232,184,74,.06);
+}
+.card::before {
+  content: ''; position: absolute; inset: 7px; border: 1px solid rgba(232,184,74,.18);
+  border-radius: 12px; pointer-events: none;
+}
+
+.ribbon {
+  display: inline-block; position: relative;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+  color: var(--navy); font-family: 'DM Sans'; font-weight: 800;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 5px; margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.card-num-badge {
+  position: absolute; top: 24px; right: 28px;
+  font-family: 'Cinzel'; font-weight: 700; font-size: 13px;
+  color: var(--gold); border: 1.5px solid var(--gold-deep); border-radius: 100px;
+  width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
+  background: rgba(10,15,44,.6);
+}
+
+.card-domain { font-family: 'Cinzel'; font-size: clamp(22px,3.4vw,30px); font-weight: 900; color: var(--gold-bright); line-height: 1.1; text-shadow: 0 2px 0 var(--gold-deep); margin-bottom: 6px; padding-right: 60px; }
+.card-domain-sub { font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; color: var(--text-dim); margin-bottom: 22px; }
+
+.label-tag {
+  display: inline-block; background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  color: var(--navy); font-family: 'DM Sans'; font-weight: 800; font-size: 11px;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 4px;
+  margin: 18px 0 12px;
+}
+
+.question-box {
+  background: rgba(10,15,44,.5); border: 1px solid rgba(232,184,74,.3);
+  border-radius: 10px; padding: 18px 22px; margin-bottom: 6px;
+}
+.question-box p { font-family: 'EB Garamond', serif; font-size: 21px; font-weight: 500; color: var(--text); line-height: 1.35; }
+
+.why-text { font-size: 14.5px; color: var(--text); line-height: 1.7; }
+
+.facts { list-style: none; margin: 6px 0; }
+.fact { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(232,184,74,.14); }
+.fact:last-child { border-bottom: none; }
+.fact-num { font-family: 'Cinzel'; font-weight: 900; font-size: 30px; color: var(--gold); line-height: 1; min-width: 42px; }
+.fact-text { font-size: 14px; color: var(--text); line-height: 1.6; padding-top: 2px; }
+.fact-text b { color: var(--gold-bright); font-weight: 700; }
+
+.followup-box {
+  background: rgba(212,69,110,.08); border: 1px solid rgba(212,69,110,.35);
+  border-radius: 10px; padding: 16px 20px; margin-top: 6px;
+}
+.followup-box p { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.4; }
+
+/* ===== FILLABLE FIELDS ===== */
+.fill-hint { font-family: 'EB Garamond', serif; font-style: italic; font-size: 14px; color: var(--text-dim); margin-bottom: 8px; }
+.fill-area {
+  width: 100%; background: var(--line-fill); color: #1a1a2e;
+  border: none; border-radius: 8px; padding: 14px 16px;
+  font-family: 'DM Sans'; font-size: 15px; line-height: 2.1;
+  resize: vertical; min-height: 92px;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, #d8d3c0 31px, #d8d3c0 32px);
+  background-attachment: local;
+}
+.fill-area:focus { outline: 2px solid var(--gold); }
+.fill-area.tall { min-height: 150px; }
+
+/* ===== INTRO PARAGRAPH (workbook) ===== */
+.wb-intro { font-size: 15px; color: var(--text); line-height: 1.75; margin-bottom: 8px; }
+.consider { font-family: 'EB Garamond', serif; font-style: italic; font-size: 14.5px; color: var(--text-dim); line-height: 1.6; margin-bottom: 10px; }
+.action-hint { font-family: 'EB Garamond', serif; font-style: italic; font-size: 14px; color: var(--text-dim); margin-bottom: 10px; }
+
+.card.final-card { border-color: var(--gold-bright); box-shadow: 0 14px 50px rgba(232,184,74,.22); }
+
+/* ===== REVIEW SECTION ===== */
+.review {
+  text-align: center; margin: 70px auto 30px; max-width: 600px;
+  background: linear-gradient(160deg, rgba(232,184,74,.12), rgba(232,184,74,.03));
+  border: 1.5px solid var(--gold); border-radius: 20px; padding: 44px 36px;
+  position: relative;
+}
+.review::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(232,184,74,.2); border-radius: 14px; pointer-events: none; }
+.review-stars { color: var(--gold); font-size: 22px; letter-spacing: 6px; margin-bottom: 16px; }
+.review h3 { font-family: 'Cinzel'; font-size: 28px; font-weight: 700; color: var(--gold-bright); margin-bottom: 12px; }
+.review p { font-size: 15px; color: var(--text-dim); line-height: 1.7; max-width: 440px; margin: 0 auto 26px; }
+.btn-review {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep)); color: var(--navy);
+  text-decoration: none; padding: 16px 42px; font-size: 16px; font-weight: 800; font-family: 'DM Sans';
+  border-radius: 100px; transition: all .3s; box-shadow: 0 4px 18px rgba(232,184,74,.25);
+}
+.btn-review:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,184,74,.4); }
+.review-thanks { margin-top: 18px; font-size: 12px; color: var(--text-dim); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.foot { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 40px; line-height: 1.7; }
+
+.hidden { display: none !important; }
+
+/* ===== BACK TO TOP ===== */
+.totop {
+  position: fixed; bottom: 24px; right: 24px; z-index: 50;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--gold); color: var(--navy); border: none; cursor: pointer;
+  font-size: 20px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.totop.show { opacity: 1; pointer-events: auto; }
+
+/* ===== PRINT ===== */
+@media print {
+  @page { margin: 14mm; size: A4 portrait; }
+  body { background: #fff !important; color: #14142a !important; }
+  .starfield, .bonus-nav, .controls, .totop, .hero-kicker, .review .btn-review { display: none !important; }
+  .wrap { max-width: 100%; padding: 0; }
+  .hero { padding: 0 0 10px; }
+  .hero h1 { color: #1a1a3a !important; text-shadow: none !important; font-size: 26px; }
+  .hero p { color: #444 !important; }
+  .section-intro h2 { color: #1a1a3a !important; text-shadow: none; }
+  .section-intro p { color: #444 !important; }
+  .card {
+    background: #fff !important; border: 1.5px solid #c2932e !important;
+    box-shadow: none !important; page-break-inside: avoid; break-inside: avoid;
+    margin-bottom: 16px; padding: 22px;
+  }
+  .card::before { border-color: #e0cfa0 !important; }
+  .card-domain, .card-domain-sub, .card-num-badge { color: #b8860b !important; text-shadow: none !important; }
+  .card-num-badge { border-color: #c2932e !important; background: #fff !important; }
+  .ribbon, .label-tag { background: #c2932e !important; color: #fff !important; box-shadow: none !important; }
+  .question-box { background: #faf8f0 !important; border-color: #d8c98a !important; }
+  .question-box p, .why-text, .fact-text, .wb-intro, .followup-box p { color: #1a1a2e !important; }
+  .fact-text b { color: #9a6a00 !important; }
+  .fact-num { color: #c2932e !important; }
+  .consider, .action-hint, .fill-hint { color: #555 !important; }
+  .followup-box { background: #fdf0f4 !important; border-color: #e0a8bc !important; }
+  .fill-area { background: #fff !important; border: 1px solid #ccc !important; background-image: repeating-linear-gradient(transparent, transparent 31px, #ccc 31px, #ccc 32px) !important; }
+  .review { display: none !important; }
+  .foot { display: none !important; }
+  .print-only-page-break { page-break-before: always; }
+}
+</style>
+</head>
+<body>
+<div class="starfield"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-kicker">Your Free Companion Bonuses</div>
+    <h1>Take The Book Further</h1>
+    <p>Two companions built to turn what you read into something you actually live with. Fill them in on your phone or computer, or print them and write by hand. Pick a bonus to begin.</p>
+  </div>
+
+  <!-- BONUS NAV -->
+  <div class="bonus-nav">
+    <button class="bonus-tab active" id="tab-conv" onclick="showBonus('conv')">
+      <div class="bonus-tab-num">BONUS 2</div>
+      <div class="bonus-tab-title">The 12 Conversations</div>
+      <div class="bonus-tab-desc">One dinner question per domain. Turn any table into something worth remembering.</div>
+    </button>
+    <button class="bonus-tab" id="tab-wb" onclick="showBonus('wb')">
+      <div class="bonus-tab-num">BONUS 3</div>
+      <div class="bonus-tab-title">Integration Workbook</div>
+      <div class="bonus-tab-desc">Twelve weeks, twelve domains. Connect the ideas to your real life.</div>
+    </button>
+  </div>
+
+  <!-- CONVERSATIONS SECTION -->
+  <div id="conv-section">
+    <div class="section-intro">
+      <h2>The 12 Conversations</h2>
+      <p>You read the book. Now use it. Drop a question, share the facts, and let the conversation go where it wants. You are not lecturing. You are starting something.</p>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn solid" onclick="window.print()">&#128424; Print / Save as PDF</button>
+      <button class="ctrl-btn" onclick="saveAnswers()">&#128190; Save My Notes</button>
+      <button class="ctrl-btn" onclick="clearAnswers('conv')">&#8635; Clear This Bonus</button>
+    </div>
+    <div id="conv-cards"></div>
+  </div>
+
+  <!-- WORKBOOK SECTION -->
+  <div id="wb-section" class="hidden">
+    <div class="section-intro">
+      <h2>The Personal Integration Workbook</h2>
+      <p>Reading is input. Integration is output. One domain per week, three prompts per page. No right answers, no grades. The slowness is the point.</p>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn solid" onclick="window.print()">&#128424; Print / Save as PDF</button>
+      <button class="ctrl-btn" onclick="saveAnswers()">&#128190; Save My Notes</button>
+      <button class="ctrl-btn" onclick="clearAnswers('wb')">&#8635; Clear This Bonus</button>
+    </div>
+    <div id="wb-cards"></div>
+  </div>
+
+  <!-- REVIEW -->
+  <div class="review">
+    <div class="review-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+    <h3>Did the book land for you?</h3>
+    <p>If these questions made you think, I would love to hear it. A quick review takes thirty seconds, and it helps other curious adults find their way to the book. It genuinely makes a difference.</p>
+    <a class="btn-review" href="https://www.amazon.com/review/create-review/?channel=glance-detail&asin=B0F9DPGLT1&ie=UTF8" target="_blank" rel="noopener">Leave a Review &#8594;</a>
+    <div class="review-thanks">Thank you for reading.</div>
+  </div>
+
+  <div class="foot">
+    The Big Book of 100,000 Whys for Adults &nbsp;&middot;&nbsp; Companion Bonuses<br>
+    Your notes are saved on this device only. Use "Print / Save as PDF" to keep a permanent copy.
+  </div>
+
+</div>
+
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<script>
+// ============ CONTENT DATA ============
+
+const CONVERSATIONS = [
+  {
+    n: "01", domain: "Physical Reality",
+    question: "If the universe had no beginning, would anything matter more or less than it does now?",
+    why: "Most people assume the universe has always existed or that it was created by something. The actual answer, that time itself started with the Big Bang and there is no 'before,' breaks both assumptions. This question forces people to confront whether meaning depends on origins, and almost everyone has a different instinct about it.",
+    facts: [
+      "The observable universe is <b>93 billion light-years</b> across, even though it is only <b>13.8 billion years</b> old, because space itself has been expanding the entire time.",
+      "Roughly <b>68%</b> of all the energy in the universe is something called dark energy, and nobody knows what it is. The name is a placeholder for our ignorance.",
+      "Asking what happened before the Big Bang is like asking what is <b>north of the North Pole</b>. The question has the shape of a real question, but the territory does not allow for an answer."
+    ],
+    followup: "Does it bother you more that the universe might have no purpose, or that it might have one you can never know?"
+  },
+  {
+    n: "02", domain: "Life and Biology",
+    question: "Do you think you are the same person you were ten years ago, given that almost every cell in your body has been replaced?",
+    why: "People feel like a continuous self, but their body replaces itself on a rolling schedule. Red blood cells last about four months. Skin cells last two to three weeks. Even your skeleton is rebuilt over roughly a decade. The question opens a surprisingly deep conversation about what 'you' actually refers to, and whether identity is a thing or a process.",
+    facts: [
+      "You carry roughly <b>38 trillion bacteria</b> in your body, which is slightly more than your <b>30 trillion human cells</b>. The old '10x more bacteria' claim was debunked in 2016.",
+      "Your gut produces about <b>90%</b> of your body's serotonin, a chemical heavily involved in mood regulation. Your digestive system is doing emotional work you never asked it to do.",
+      "Evolution does not have a goal. There is no ladder with humans at the top. Bacteria have been here for nearly <b>four billion years</b> and outnumber every other form of life. If survival is the metric, they are winning."
+    ],
+    followup: "If your body is almost entirely replaced every decade, what exactly is the 'you' that persists?"
+  },
+  {
+    n: "03", domain: "Earth and the Natural World",
+    question: "Why does looking at a sunset feel fundamentally different from looking at a photo of a sunset on your phone?",
+    why: "Everyone has felt this difference but few can explain it. The answer involves neuroscience, evolutionary biology, and the way your nervous system distinguishes between real vastness and simulated images. It is also a surprisingly good entry point into why screen time and nature time are not interchangeable, even when the content looks the same.",
+    facts: [
+      "<b>Twenty minutes</b> in a natural setting, without phones or exercise, is enough to measurably reduce <b>cortisol levels</b>. The effect has been documented through saliva samples taken before and after.",
+      "Hospital patients with window views of trees recover faster, need less pain medication, and have fewer complications than patients whose windows face a brick wall. The landmark study was published in <b>1984</b> and has been replicated since.",
+      "We have mapped the surface of <b>Mars</b> in greater detail than our own ocean floor, because radar works through the vacuum of space but not through seawater."
+    ],
+    followup: "When was the last time you looked at something vast enough to make your problems feel smaller, and did the effect last?"
+  },
+  {
+    n: "04", domain: "The Mysteries at the Frontier",
+    question: "If scientists built a machine that behaved exactly like a conscious person in every measurable way, would you believe it was actually conscious?",
+    why: "This question splits most groups down the middle and gets heated fast. It touches on the hard problem of consciousness, the limits of science, and what we owe to something that might be suffering inside even if we cannot prove it. It is also directly relevant to AI development happening right now, which makes it feel urgent rather than abstract.",
+    facts: [
+      "No current theory in neuroscience can explain why physical brain activity produces <b>subjective experience</b>. This gap is not about funding or technology. It may be a gap in the kind of explanation science is equipped to give.",
+      "Some serious physicists and philosophers are now exploring <b>panpsychism</b>, the idea that consciousness is a fundamental feature of reality that exists at every level, from <b>atoms to galaxies</b>. It is not mainstream, but the fact that credible thinkers are considering it tells you how stuck the conventional approaches are.",
+      "We have not found a single confirmed sign of intelligent life anywhere in the universe despite <b>billions of habitable planets</b> and billions of years of opportunity. Every explanation for this silence is uncomfortable."
+    ],
+    followup: "If you cannot prove something is conscious, do you think it is safer to assume it is or to assume it is not?"
+  },
+  {
+    n: "05", domain: "The Mind and Brain",
+    question: "Do you think you remember your childhood, or do you think you remember the photographs of your childhood?",
+    why: "This question usually produces a long pause followed by genuine uncertainty. Memory research shows that photographs can overwrite the original sensory data of an experience, and over time you can no longer tell the difference between remembering the moment and remembering the picture. It opens a conversation about how unreliable memory is and why couples, siblings, and families argue so fiercely about 'what really happened.'",
+    facts: [
+      "Every time you recall a memory, your brain <b>reconstructs it from fragments</b>, and during that reconstruction, new information can be incorporated. The memories you recall most often are paradoxically the most altered.",
+      "<b>Flashbulb memories</b>, the vivid recollections of dramatic events like <b>September 11</b>, feel uniquely certain but are no more accurate than ordinary memories. The emotional intensity preserves the feeling of remembering, not the content.",
+      "A craving typically peaks for about <b>60 to 90 seconds</b> before declining. It feels longer because most people either give in or fight it, both of which restart the cycle. Observing it without acting lets the wave pass."
+    ],
+    followup: "If your partner remembers an argument differently from you, and neither of you is lying, what does that do to the concept of being right?"
+  },
+  {
+    n: "06", domain: "Society and Civilization",
+    question: "Why do you think people can cooperate with millions of strangers they will never meet, when no other animal on Earth can do this?",
+    why: "Most people have never thought about how strange large-scale cooperation is. Chimpanzee groups top out around 150 members. Humans live in cities of millions and follow rules created by people who died centuries ago. The answer involves shared fictions, trust, and institutions, and it explains why societies feel fragile in ways most people sense but cannot articulate.",
+    facts: [
+      "<b>Every civilization</b> in recorded history has eventually declined. Historians have identified recurring factors: rising inequality, institutional decay, elite fragmentation, and loss of shared narrative. The patterns appear across cultures separated by thousands of years and thousands of miles.",
+      "Americans dramatically overestimate how extreme the other side's political views are. The gap between what people actually believe and what they think the other side believes is called the <b>perception gap</b>, and it is one of the most consequential distortions in public life.",
+      "In <b>Solomon Asch</b>'s conformity experiments, roughly <b>75%</b> of participants gave obviously wrong answers to simple questions when everyone else in the room gave the wrong answer first. The effect is not about stupidity. It is about the social cost of dissent."
+    ],
+    followup: "If the institutions that hold society together are invisible when they work and only visible when they break, how do you convince people to protect something they cannot see?"
+  },
+  {
+    n: "07", domain: "Economics and Resources",
+    question: "If someone told you that money is not a thing but a relationship, would you agree or disagree?",
+    why: "Most people think of money as something solid, coins, bills, account balances. But money is actually stored trust. A dollar works only because everyone in the chain agrees it has value. When that agreement breaks, as it does during hyperinflation, the paper becomes worthless overnight. This reframe changes how people think about debt, wealth, inflation, and why talking about money with a partner feels so dangerous.",
+    facts: [
+      "Anthropologists have found almost no evidence that barter economies ever existed as widespread systems. Most pre-money societies used mutual credit and social obligation. Money did not replace barter. It formalized trust networks that already existed.",
+      "A person who invests <b>$200 per month</b> starting at <b>age 25</b> ends up with roughly the same amount at retirement as someone who invests $1,000 per month starting at 45. The person who invested five times less per month wins because of <b>twenty extra years</b> of compounding.",
+      "Surveys show that Americans find money harder to discuss with their partners than sex, politics, or religion. Financial conflict is the <b>number one predictor of divorce</b> in multiple studies."
+    ],
+    followup: "Do you know what 'enough' looks like for you, or is the target still moving?"
+  },
+  {
+    n: "08", domain: "Technology and the Made World",
+    question: "Do you think your phone is a tool you use, or a machine that uses you?",
+    why: "Nobody likes admitting they are being manipulated, but the design principles behind smartphone engagement are borrowed directly from slot machine psychology. Variable reward schedules, pull-to-refresh mechanics, and notification interrupts are not accidents. They are features. This question usually makes people slightly defensive, which means it is hitting something real.",
+    facts: [
+      "Pull-to-refresh was designed in 2009 and mirrors the physical action of pulling a <b>slot machine lever</b>. The content is the variable reward. The gesture is the behavioral trigger. The designer who invented <b>infinite scroll</b> has publicly expressed regret about these patterns.",
+      "Roughly <b>80%</b> of smartphone users check their phone within <b>ten minutes of waking</b>. The behavior is driven by dopamine anticipation built through months of conditioning.",
+      "Your phone is not listening to your conversations to serve you ads. Independent security researchers have tested this repeatedly. What it is doing is tracking your location, purchases, searches, and social connections, which is enough to predict your interests without ever recording your voice. The real surveillance is <b>data-based, not audio-based</b>."
+    ],
+    followup: "If you removed your phone from your bedroom for a month, what do you think would actually change?"
+  },
+  {
+    n: "09", domain: "Meaning, Purpose, and the Good Life",
+    question: "Do you think a meaningful life can include more suffering than a happy life, and still be the better life?",
+    why: "This question divides people cleanly. Those who prioritize happiness say no. Those who prioritize meaning often say yes. The research supports the distinction: happiness is present-focused and transient, while meaning integrates past and future and can coexist with suffering. Parents report lower daily happiness than non-parents but higher meaning. The question forces people to examine what they are actually optimizing for.",
+    facts: [
+      "Studies have found that people who prioritize happiness as a goal report lower well-being than those who do not. The mechanism is self-monitoring: <b>pursuing happiness</b> makes you continuously check whether you are happy yet, and the checking disrupts the experience.",
+      "The five most common <b>regrets of the dying</b>, documented across cultures by palliative care workers, are not about achievements. They are about <b>authenticity</b>, relationships, emotional expression, and failing to let themselves be happy. Nobody on their deathbed regrets not working harder.",
+      "The Stoic philosophy now trending on social media is mostly a stripped-down version that misses the point. The real Stoics valued <b>emotional awareness</b>, not suppression. <b>Marcus Aurelius</b> wrote extensively about his fears and frustrations."
+    ],
+    followup: "If you found out you had five years left, would you change how you spend your Tuesdays?"
+  },
+  {
+    n: "10", domain: "Relationships and Connection",
+    question: "Why do you think we treat strangers better than the people we love most?",
+    why: "Everyone recognizes this pattern. You are patient with coworkers and short-tempered with your partner. You are polite to acquaintances and sharp with your siblings. The explanation involves attachment theory, emotional depletion, and the paradox that the safest people in your life receive the unfiltered version of you precisely because they are the safest. It is uncomfortable to discuss and almost always produces recognition.",
+    facts: [
+      "Loneliness increases the risk of premature death by roughly <b>26%</b>, comparable to smoking <b>fifteen cigarettes a day</b>. The body interprets social isolation as a physical threat and responds with chronic inflammation, elevated cortisol, and immune suppression.",
+      "It takes roughly <b>50 hours</b> of interaction to move from acquaintance to casual friend, <b>90 hours</b> to friend, and over <b>200 hours</b> to become a close friend. There is no shortcut. Most adults try to make friends through one-off events and wonder why it fails.",
+      "Gottman's research can predict whether a couple will divorce with roughly <b>90% accuracy</b> based on four behaviors: criticism, contempt, defensiveness, and stonewalling. Of these, <b>contempt</b> is the most destructive because it signals 'I am better than you,' which poisons everything that follows."
+    ],
+    followup: "If repair matters more than perfection in relationships, why do most of us apologize so badly?"
+  },
+  {
+    n: "11", domain: "How to Think and How to Know",
+    question: "When was the last time you changed your mind about something important, and what made you do it?",
+    why: "Most people cannot answer this quickly, which is itself revealing. Changing your mind is stigmatized in public life but is the definition of good thinking in rational terms. This question opens a conversation about intellectual humility, motivated reasoning, and why the smartest people are sometimes the most confidently wrong. It also tends to make people genuinely reflect, which is rare at a dinner table.",
+    facts: [
+      "People with higher <b>scientific literacy</b> are <b>more politically polarized</b>, not less. Intelligence does not protect against bias. It arms the bias with better weapons, allowing smarter people to construct more sophisticated justifications for what they already believe.",
+      "Philip Tetlock's research found that the best predictors in forecasting tournaments, the '<b>superforecasters</b>,' were not the most knowledgeable. They were the ones who <b>updated their views</b> most frequently and expressed confidence in precise probabilities rather than yes-or-no statements.",
+      "Deep canvassing, where volunteers have extended, non-confrontational conversations and listen rather than argue, produces durable attitude changes lasting months. Traditional debate produces almost none. <b>Personal stories beat data</b> every time because the brain processes narrative differently from statistics."
+    ],
+    followup: "If you found out that one belief you hold strongly is wrong, which one would be the most disorienting to lose?"
+  },
+  {
+    n: "12", domain: "The Examined Life and Integration",
+    question: "Do you think you are living a life you chose, or a life you drifted into?",
+    why: "This is the question most people avoid until midlife forces it. The honest answer, for most adults, is a mix of both. Some parts were deliberately chosen. Many were inherited defaults, the career that followed from a college major chosen at eighteen, the city you stayed in because leaving felt risky, the lifestyle that inflated with your income. The question is not accusatory. It is an invitation to examine which parts are yours and which parts you are still carrying for someone else.",
+    facts: [
+      "Behavioral economists have shown that when retirement savings are <b>opt-out instead of opt-in</b>, participation rates jump dramatically. The preference does not change. The default does. Your life operates on the same principle: most of your major structures are <b>defaults you never actively chose</b>.",
+      "James Pennebaker's research found that writing about emotionally significant experiences for <b>fifteen to twenty minutes a day</b> over three to four days improved immune function, reduced doctor visits, and lowered blood pressure. The health benefits came from <b>cognitive organization</b>, not emotional release.",
+      "The brain does some of its most important work during <b>rest and apparent inactivity</b>. Memory consolidation, creative insight, and emotional processing all require periods of reduced input. Constant stimulation does not just tire you out. It actively prevents certain kinds of thinking from happening."
+    ],
+    followup: "If you did a full audit of your life, which default would be the hardest to change and which would be the most worth changing?"
+  }
+];
+
+const WORKBOOK = [
+  {
+    n: "01", domain: "Physical Reality", subtitle: "The Stage on Which Everything Else Happens",
+    intro: "You just explored the origins of the universe, the nature of time, the illusion of empty space, and the possibility that reality is far stranger than your senses report. Before you move on, stop and ask yourself what any of this changes about how you see your ordinary Tuesday.",
+    consider: "Does knowing that time itself had a beginning change how you feel about how you spend yours? Does the scale of the universe make your problems feel smaller, or does the fact that you are here feel larger?",
+    action: "Not a grand resolution. One specific, small, actionable shift. Write it down. Do it before next week."
+  },
+  {
+    n: "02", domain: "Life and Biology", subtitle: "The Stuff You're Made Of, and How It Got So Strange",
+    intro: "You just learned that your body is a colony, your genes are not your destiny, your senses are constructing reality rather than recording it, and aging is a negotiation your cells are slowly losing. You are a biological machine that was never designed to understand itself, and yet here you are, trying.",
+    consider: "Does knowing that your gut influences your mood change what you eat? Does understanding that evolution has no goal change how you think about purpose? Does knowing that your perception is a construction change how much you trust your own certainty?",
+    action: "Maybe it is eating more fiber instead of buying a supplement. Maybe it is questioning one thing you assumed was exactly as it appeared. Write it down."
+  },
+  {
+    n: "03", domain: "Earth and the Natural World", subtitle: "The Only Home We're Going to Get",
+    intro: "You just learned why the sky is blue, why the climate is changing, why forests heal you, why the ocean is the least explored part of your own planet, and why the experience of beauty is not a luxury but a biological event. This section was about the place you live and what it is doing to you, and for you, every day.",
+    consider: "When was the last time you spent twenty uninterrupted minutes in nature without your phone? Does knowing that awe is a measurable intervention change whether you seek it out? Does climate change make you feel paralyzed or motivated?",
+    action: "Maybe it is taking one walk this week in a park or forest without headphones. Maybe it is looking at the sky for two minutes before bed instead of your phone. Write it down."
+  },
+  {
+    n: "04", domain: "The Mysteries at the Frontier", subtitle: "Where Science Meets the Edge of What Anyone Knows",
+    intro: "You just sat with the hard problem of consciousness, the invisible 95 percent of the universe, the silence of the cosmos, the uncertainty of artificial intelligence, and the strangeness of dreams. This section was about the edges, the places where honest thinkers say 'we do not know' and mean it. That honesty is itself a lesson.",
+    consider: "Are you more comfortable with uncertainty after this section, or less? Does knowing that experts genuinely disagree about consciousness and AI change how much authority you give to confident voices? How do you feel that dreaming remains unexplained?",
+    action: "Maybe it is practicing saying 'I don't know' more comfortably this week. Maybe it is sitting with a question you usually rush to answer. Write it down."
+  },
+  {
+    n: "05", domain: "The Mind and Brain", subtitle: "The Three Pounds of Tissue That Generate the Entire World You Live In",
+    intro: "You just learned why willpower is unreliable, why your memories are edited drafts, why your inner critic is a recording from childhood, why therapy works, why anxiety is a nervous system setting, and why you are not the same person you were a decade ago. This section was about the machine that generates your experience and why trusting it blindly is a mistake.",
+    consider: "Does knowing that environment beats motivation change how you set up your space? Does understanding that your inner critic is internalized speech change how seriously you take it? Does identity being more like a river than a stone feel freeing or unsettling?",
+    action: "Maybe it is redesigning one environment this week to support a behavior you want. Maybe it is trying to speak to yourself like a friend for three days. Write it down."
+  },
+  {
+    n: "06", domain: "Society and Civilization", subtitle: "How Eight Billion Strangers Manage Not to Kill Each Other (Mostly)",
+    intro: "You just explored why humans cooperate at scale, why good people do terrible things in groups, why empires fall, why polarization feels so personal, why culture shapes more than you think, and why conspiracy theories spread faster than truth. This section was about the systems you live inside and rarely examine.",
+    consider: "Are there institutions you took for granted that you now see as fragile? Does understanding the perception gap change how you approach political conversations? Do you recognize any conspiracy-theory thinking patterns in your own reasoning?",
+    action: "Maybe it is having one conversation this week with someone you disagree with, using curiosity instead of arguments. Maybe it is checking one belief against the strongest opposing view. Write it down."
+  },
+  {
+    n: "07", domain: "Economics and Resources", subtitle: "The Invisible Force That Decides Most of What You Do All Day",
+    intro: "You just learned what money actually is, why inflation exists, why behavioral finance matters more than math, why compound interest is merciless, why everything feels more expensive, why you spend more than you mean to, why money conversations are so hard in relationships, and why smart people fall for scams. This section was about the invisible system running most of your daily decisions.",
+    consider: "Do you know what 'enough' looks like for you, or is the number still moving? Have you experienced lifestyle creep without noticing? Is there a money script you inherited from childhood that is still running your financial behavior?",
+    action: "Maybe it is adding one friction point to your spending, like a 24-hour waiting period on non-essential purchases. Maybe it is defining your 'enough' number for the first time. Write it down."
+  },
+  {
+    n: "08", domain: "Technology and the Made World", subtitle: "The Tools That Are Rewiring You While You Read This",
+    intro: "You just confronted why your phone feels like an extension of your body, why AI might not understand anything, why everything online is trying to be your friend, why kids are more anxious, why privacy is nearly gone, and why technology keeps promising to save time while consuming more of it. This section was about the tools you use every day and what they are doing to you in return.",
+    consider: "How many minutes after waking do you check your phone, and what does that number tell you? Do you notice variable reward patterns in your own app usage? Is there a technology you use as a tool, and one that uses you?",
+    action: "Maybe it is removing your phone from the bedroom this week. Maybe it is turning off non-essential notifications for seven days. Maybe it is spending one evening without any screen at all. Write it down."
+  },
+  {
+    n: "09", domain: "Meaning, Purpose, and the Good Life", subtitle: "The Question That Won't Go Away, No Matter How Successful You Get",
+    intro: "You just explored why success feels empty, why happiness is the wrong target, why suffering sometimes produces growth, why ritual matters, why helping others heals you, why your life script might not be yours, why the Stoics are worth reading properly, why transcendence keeps showing up, and why death clarifies everything. This section was about the question underneath all the other questions.",
+    consider: "Are you chasing happiness or building meaning, and do you know the difference in your own life? Is there a life script you are following that you never chose? If you applied the Stoic dichotomy of control to your biggest worry, what would you stop trying to control?",
+    action: "Maybe it is identifying one area where you are chasing approval instead of meaning. Maybe it is bringing back one ritual you let go of. Maybe it is writing down the five things you would regret not doing. Write it down."
+  },
+  {
+    n: "10", domain: "Relationships and Connection", subtitle: "The Single Largest Determinant of Whether You'll Be Happy or Healthy",
+    intro: "You just learned that loneliness kills, that attachment patterns repeat, that language determines whether fights are productive or destructive, that most couples wait six years too long for help, that friendships require structure, that your nervous system regulates others, that forgiveness heals the forgiver, and that you behave worst with the people who matter most. This section was about the single biggest factor in your well-being.",
+    consider: "Do you have at least one person you feel genuinely known by? Is there an attachment pattern you keep repeating, and can you name it? Is there a resentment you are carrying that is costing you more than the person who caused it?",
+    action: "Maybe it is reaching out to one friend this week with no agenda other than connection. Maybe it is replacing one 'you always' statement with an 'I feel' statement during your next disagreement. Write it down."
+  },
+  {
+    n: "11", domain: "How to Think and How to Know", subtitle: "The Skill That Makes Every Other Skill Better",
+    intro: "You just learned why doing your own research usually makes things worse, why smart people are the easiest to fool, why the same evidence convinces one person and infuriates another, why 'I might be wrong' is powerful, why science is messier than school taught you, why good arguments rarely change minds, and why better questions are worth more than more answers. This section was about the operating system behind everything else.",
+    consider: "Is there a belief you hold strongly that you have never seriously tried to disprove? Can you name one thing that would change your mind on a topic you feel certain about? Do you tend to steelman or strawman positions you disagree with?",
+    action: "Maybe it is asking 'what am I assuming?' once a day this week before making a decision. Maybe it is trying to steelman one position you disagree with. Maybe it is expressing one opinion with a probability attached rather than a flat certainty. Write it down."
+  },
+  {
+    n: "12", domain: "The Examined Life and Integration", subtitle: "Putting It All Together Into a Life That Makes Sense",
+    intro: "You just learned that writing changes thinking, that looking back beats planning forward, that most people live unchosen lives, that integration is harder than learning, that rest is productive, that you might need new questions rather than new information, and that the goal was never to be smarter but to be more oriented. This is the last page. It is also the first page of whatever comes next.",
+    consider: "Looking across all twelve weeks, which domain changed how you think the most? Which insight do you find yourself returning to? Is there a question from this book that is still working in you? Are you more oriented now than when you started?",
+    action: "This is the last prompt. Make it count. Not a resolution. Not a fantasy. One real, specific change you are going to make because of what you read, reflected on, and wrote down over these twelve weeks. Something that marks the moment the book stopped being something you read and became something you did.",
+    final: true
+  }
+];
+
+</script>
+<script>
+const STORAGE_KEY = 'whys_companion_notes_v1';
+let notes = {};
+try { notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { notes = {}; }
+
+function fieldVal(id) { return notes[id] ? notes[id].replace(/"/g,'&quot;') : ''; }
+
+function buildConversations() {
+  let html = '';
+  CONVERSATIONS.forEach(c => {
+    html += `
+    <div class="card">
+      <div class="card-num-badge">${c.n}<br><span style="font-size:9px">/12</span></div>
+      <div class="ribbon">Conversation ${c.n} of 12</div>
+      <div class="card-domain">${c.domain}</div>
+
+      <div class="label-tag">The Question</div>
+      <div class="question-box"><p>${c.question}</p></div>
+
+      <div class="label-tag">Why It's Interesting</div>
+      <div class="why-text">${c.why}</div>
+
+      <div class="label-tag">3 Surprising Facts</div>
+      <ul class="facts">
+        ${c.facts.map((f,i)=>`<li class="fact"><span class="fact-num">0${i+1}</span><span class="fact-text">${f}</span></li>`).join('')}
+      </ul>
+
+      <div class="label-tag">Follow-Up</div>
+      <div class="followup-box"><p>${c.followup}</p></div>
+
+      <div class="label-tag">Your Notes</div>
+      <div class="fill-hint">What surprised you? How did the conversation go?</div>
+      <textarea class="fill-area" data-id="conv_${c.n}" placeholder="">${fieldVal('conv_'+c.n)}</textarea>
+    </div>`;
+  });
+  document.getElementById('conv-cards').innerHTML = html;
+}
+
+function buildWorkbook() {
+  let html = '';
+  WORKBOOK.forEach(w => {
+    html += `
+    <div class="card ${w.final ? 'final-card' : ''}">
+      <div class="card-num-badge">${w.n}<br><span style="font-size:9px">/12</span></div>
+      <div class="ribbon">Week ${w.n} of 12 &mdash; Integration Workbook</div>
+      <div class="card-domain">${w.domain}</div>
+      <div class="card-domain-sub">${w.subtitle}</div>
+
+      <div class="wb-intro">${w.intro}</div>
+
+      <div class="label-tag">What surprised me most in this section</div>
+      <textarea class="fill-area" data-id="wb_${w.n}_a">${fieldVal('wb_'+w.n+'_a')}</textarea>
+
+      <div class="label-tag">What does this change about how I see my own life?</div>
+      <div class="consider">Consider: ${w.consider}</div>
+      <textarea class="fill-area tall" data-id="wb_${w.n}_b">${fieldVal('wb_'+w.n+'_b')}</textarea>
+
+      <div class="label-tag">${w.final ? 'One thing I want to do differently &mdash; based on the whole book' : 'One thing I want to do differently based on this'}</div>
+      <div class="action-hint">${w.action}</div>
+      <textarea class="fill-area" data-id="wb_${w.n}_c">${fieldVal('wb_'+w.n+'_c')}</textarea>
+    </div>`;
+  });
+  document.getElementById('wb-cards').innerHTML = html;
+}
+
+function showBonus(which) {
+  document.getElementById('conv-section').classList.toggle('hidden', which !== 'conv');
+  document.getElementById('wb-section').classList.toggle('hidden', which !== 'wb');
+  document.getElementById('tab-conv').classList.toggle('active', which === 'conv');
+  document.getElementById('tab-wb').classList.toggle('active', which === 'wb');
+  window.scrollTo({ top: document.querySelector('.bonus-nav').offsetTop - 20, behavior: 'smooth' });
+}
+
+// Auto-save on typing
+document.addEventListener('input', function(e){
+  if (e.target.classList.contains('fill-area')) {
+    notes[e.target.dataset.id] = e.target.value;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch(err){}
+  }
+});
+
+function saveAnswers() {
+  document.querySelectorAll('.fill-area').forEach(t => { notes[t.dataset.id] = t.value; });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    showToast('Your notes are saved on this device.');
+  } catch(err) { showToast('Could not save. Try printing to PDF instead.'); }
+}
+
+function clearAnswers(which) {
+  const prefix = which === 'conv' ? 'conv_' : 'wb_';
+  if (!confirm('Clear all your notes in this bonus? This cannot be undone.')) return;
+  Object.keys(notes).forEach(k => { if (k.startsWith(prefix)) delete notes[k]; });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch(err){}
+  document.querySelectorAll('.fill-area').forEach(t => { if (t.dataset.id.startsWith(prefix)) t.value = ''; });
+  showToast('Notes cleared.');
+}
+
+let toastTimer;
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div'); t.id = 'toast';
+    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#e8b84a;color:#0a0f2c;padding:13px 26px;border-radius:100px;font-weight:700;font-family:DM Sans;font-size:14px;z-index:100;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:opacity .3s;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.style.opacity = '0'; }, 2600);
+}
+
+// Back to top button
+window.addEventListener('scroll', ()=>{
+  document.getElementById('totop').classList.toggle('show', window.scrollY > 600);
+});
+
+// Init
+buildConversations();
+buildWorkbook();
+</script>
+</body>
+</html>
